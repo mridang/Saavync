@@ -30,7 +30,7 @@ public class MediaAdder implements MediaScannerConnectionClient {
 	/*
 	 * Constructor
 	 */
-	public MediaAdder(Context ctxContext, File filTrack, String strMime) {
+	public MediaAdder(Context ctxContext, File filTrack) {
 		this.strTrack = filTrack.getAbsolutePath();
 		mscConnection = new MediaScannerConnection(ctxContext, this);
 		mscConnection.connect();

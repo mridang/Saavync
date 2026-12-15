@@ -50,8 +50,8 @@ public class SyncHelper {
      * @param  strPath     The path to the album track to download
      * @param  ctxContext  The context of the calling activity
      */
-	public static Boolean getTrack(String strId, String strAlbum, String strSong,
-			String strPath, Context ctxContext) {
+	public static void getTrack(String strId, String strAlbum, String strSong,
+			java.net.URI uriPath, Context ctxContext) {
 
 	    if (strId == null || strAlbum == null || strSong == null || strPath == null)
 	        return false;
@@ -142,7 +142,7 @@ public class SyncHelper {
 	 * @param  filDirectry  The directory that should be cleaned
 	 * @param  lstTracks    The list of starred tracks that should be excluded
 	 */
-	public static void cleanMusic(File filDirectory, JSONArray lstTracks) {
+	public static Integer cleanMusic(File filDirectory, JSONArray lstTracks) {
 
         for (File filFile : filDirectory.listFiles()) {
 
@@ -242,7 +242,7 @@ public class SyncHelper {
      * @param  filDirectry  The directory that should be cleaned
      * @param  lstTracks    The list of starred tracks that should be excluded
      */
-    public static void cleanCache(File filDirectory, JSONArray lstTracks) {
+    public static void purgeCache(File filDirectory, JSONArray lstTracks) {
 
         for (File filFile : filDirectory.listFiles()) {
 
@@ -280,7 +280,7 @@ public class SyncHelper {
      * @param  strPath     The path to the album cover to download
      * @param  ctxContext  The context of the calling activity
      */
-	public static Boolean getCover(String strId, String strAlbum, String strSong,
+	static Boolean getCover(String strId, String strAlbum, String strSong,
 			String strPath, Context ctxContext) {
 		
 		if (strPath.isEmpty())

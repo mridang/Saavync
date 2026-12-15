@@ -7,8 +7,8 @@ package com.mridang.saavync.others;
 public class Constants {
 
 	/* This is the name of the account that provided by the service */
-	public static final String ACCOUNT_TYPE = "com.saavn";
+	public static final String ACCOUNT_TYPE = "com.saavn.account";
 	/* This is the name of the authentication token returned by Saavn*/
-	public static final String AUTHTOKEN_TYPE = "I";
+	static final String AUTHTOKEN_TYPE = "I";
 
 }

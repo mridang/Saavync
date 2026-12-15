@@ -41,7 +41,7 @@ public class SaavnClient {
     /* The tag used to log to adb console. */
     private static final String TAG = "SaavnClient";
     /* The location of the page for logging in */
-    public static final String API_URL = "https://www.saavn.com/api.php";
+    public static final String API_URL = "https://www.jiosaavn.com/api.php";
 
     /*
      * Connects to the Saavn servers and authenticates with it using the provided
@@ -54,7 +54,7 @@ public class SaavnClient {
      * @throws ConnectivityException  When there was a temporary connectivity problem
      */
 	public static String authenticate(Context ctxContext, String strUsername,
-			String strPassword) throws ConnectivityException {
+			char[] chrPassword) throws ConnectivityException {
 
         Log.d(TAG, "Logging in");
 
@@ -131,7 +131,7 @@ public class SaavnClient {
      * @return                        An array containing the user's starred tracks.
      * @throws ConnectivityException  When there was a temporary connectivity problem
      */
-    public static JSONArray getStarred(Context ctxContext) throws ConnectivityException {
+    public static java.util.List<String> getStarred(Context ctxContext) throws ConnectivityException {
 
         try {
 
@@ -198,7 +198,7 @@ public class SaavnClient {
      * @param  strId                  The unique identifier of the track to unstar
      * @throws ConnectivityException  When there was a temporary connectivity problem
      */
-	public static void unstarTrack(Context ctxContext, String strId)
+	public static void removeStar(Context ctxContext, String strId)
 			throws ConnectivityException {
 
         try {

@@ -29,7 +29,7 @@ public class SyncAdapter extends AbstractThreadedSyncAdapter {
     /* The tag used to log to adb console. */
     private static final String TAG = "SyncAdapter";
     /* The music directory used to store music */
-    public static final File MUSIC_DIR = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC);
+    static final File MUSIC_DIR = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC);
 
     /*
      * Constructor
@@ -86,7 +86,7 @@ public class SyncAdapter extends AbstractThreadedSyncAdapter {
                         	if (new File(getContext().getCacheDir(), strId).exists()) {
 
                         		Log.d(TAG, "The track was deleted locally. Unstarring.");
-                                SaavnClient.unstarTrack(getContext(), strId);
+                                SaavnClient.removeStar(getContext(), strId);
                                 new File(getContext().getCacheDir(), strId).delete();
 
                         	} else {
